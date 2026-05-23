@@ -1,0 +1,323 @@
+---
+title: Data Models
+description: A reference page in my new Starlight docs site.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+<Aside type="note">
+  See [Types](/api-reference/types) for more sub types references
+</Aside>
+
+Common data structures returned by the API.
+
+#### Props Model
+
+```ts
+interface Props {
+  /**
+   * by default `apparition_episodes` is `string`
+   * If there are multiple episodes, it should be an Array<string>
+   */
+  apparition_episodes: string | Array<string>;
+  enchantments?: Array<Enchantment>;
+  material: IdItemsType;
+  name_tool: string;
+  others?: Comment | Array<Comment>;
+  use_of_tool?: string;
+  version: Version;
+}
+```
+
+#### Armors Model
+
+```ts
+type Armors = Array<Props>;
+```
+
+#### Tools Model
+
+```ts
+interface Tools {
+  axe: Array<Props>;
+  hoes: Array<Props>;
+  pickaxe: Array<Props>;
+  shears: Array<Props>;
+  shield: Array<Props>;
+  shovel: Array<Props>;
+}
+```
+
+#### Items Model
+
+```ts
+interface Items {
+  books: Array<Props>;
+  elytras: Array<Props>;
+  maps: Array<ItemsWithoutEnchantments>;
+  shulkers: Array<ItemsWithoutEnchantments>;
+}
+```
+
+#### Entities Model
+
+```ts
+type PropsWhitout = Omit<
+  Props,
+  "material" | "name_tool" | "use_of_tool" | "enchantments"
+>;
+
+interface Mob extends PropsWhitout {
+  alias: string;
+  domestication: string;
+  entity: IdMob;
+  last_seen: string;
+  name_mob: string;
+  state: string;
+}
+
+interface Player {
+  apparition_episodes: string | Array<string>;
+  entity: "minecraft:player";
+  name_player: string;
+  others?: Comment | Array<Comment>;
+  use_of_tool?: string;
+  version: Version;
+}
+
+/* Main Model */
+interface Entities {
+  player: Array<Player>;
+  zombies: Array<Mob>;
+}
+```
+
+#### Episodes Model
+
+```ts
+type ThumbnailKey = "default" | "medium" | "high" | "standard" | "maxres"
+
+interface Thumbnail {
+  url: string;
+  width: number;
+  height: number;
+}
+
+interface Thumbnails<T> {
+  [key in ThumbnailKey]: T;
+}
+
+interface SurviAPIEpisodes {
+  episode_number: string;
+  episode_title: string;
+  thumbnails: Thumbnails<Thumbnail>;
+  version: string;
+  videoId: string;
+}
+
+/* Main Model */
+interface SurviAPIEpisodesVideos {
+  episodes_videos: Array<SurviAPIEpisodes>;
+}
+```
+
+#### Pets Model
+
+```ts
+interface Official {
+  alias?: string;
+  apparition_pet: Array<string> | string;
+  curiosities?: Array<string> | string;
+  domestication: string;
+  episode_number: string;
+  last_see: Array<string> | string;
+  name_pet: string;
+  others?: Array<string> | string;
+  records?: Array<string> | string;
+  specie: string;
+  state: string;
+  version: AllVersions | Array<AllVersions>;
+}
+
+interface Unofficial {
+  alias?: string;
+  apparition_pet: string;
+  domestication?: string;
+  episode_number: string;
+  last_see?: Array<string> | string;
+  name_pet: string;
+  others?: Array<string> | string;
+  specie: string;
+  state: string;
+  version: AllVersions | Array<AllVersions>;
+}
+
+/* Main Model */
+interface SurviAPIPets {
+  officials: Array<Official>;
+  unofficials: Array<Unofficial>;
+}
+```
+
+#### Projects Model
+
+```ts
+interface Coords {
+  x: string;
+  y?: string;
+  z: string;
+}
+
+interface Tiers {
+  animations?: string;
+  blocks_used?: string | Array<string>;
+  curiosity?: string;
+  coords: Coords;
+  episode_number: string | Array<string>;
+  mechanisms_carried_out: Array<string>;
+  mentions?: string | Array<string>;
+  official_name_of_project: string;
+  others_name_of_project?: string;
+  others?: string;
+  project_biome: Biome | Array<Biome>;
+  project_objetives: string | Array<string>;
+  records?: Array<string>;
+  version: AllVersions | Array<AllVersions>;
+  space?: string;
+}
+
+/* Main Model */
+interface SurviAPIProjects {
+  tierSplus: Array<Tiers>;
+  tierS: Array<Tiers>;
+  tierA: Array<Tiers>;
+  tierB: Array<Tiers>;
+  tierC: Array<Tiers>;
+  tierD: Array<Tiers>;
+  tierUnranked: Array<Tiers>;
+}
+```
+
+#### Weapons Model
+
+```ts
+interface Weapons {
+  bow: Array<Props>;
+  sword: Array<Props>;
+  fishing_rod: Array<Props>;
+}
+```
+
+#### CALC Model **_(Cinematicas, Animaciones, Lore y Clips)_**
+
+```ts
+interface GeneralLore {
+  description: string;
+  episode_number: string;
+  references?: string;
+  related_pets?: string;
+  related_places: Array<string> | string;
+}
+
+interface Lore {
+  general_lore: Array<GeneralLore>;
+}
+
+/* Cinematics */
+interface Cinematics {}
+
+/* Clips */
+type Keys = (typeof YEARS_CUSTOM_TYPE)[keyof typeof YEARS_CUSTOM_TYPE];
+type Months = (typeof MONTHS_TYPE)[keyof typeof MONTHS_TYPE];
+
+interface Mecenas {
+  [key in Keys]: {
+    [key in Months]: Array<string> | string;
+  };
+}
+
+interface Clips {
+  mecenas: Mecenas;
+}
+
+/* Animations */
+interface PartyicleHypeAnimations {
+  description: string;
+  episode_number: string;
+  place: Array<string> | string;
+  related_pets?: string;
+}
+
+interface IntermediateAnimations {
+  apparition_episodes: Array<string> | string;
+  description: string;
+  first_apparition: string;
+  related_pets?: Array<string> | string;
+}
+
+interface AnounncementsPatreonAnimations {
+  credits: Array<string> | string;
+  descriptive_title: string;
+  episode_number: string;
+  references: string;
+}
+
+interface IntroAnimations {
+  apparition_episodes: Array<string> | string;
+  description: Array<string> | string;
+  first_apparition: string;
+}
+
+interface Animations {
+  anounncements_patreon: Array<AnounncementsPatreonAnimations>;
+  intermediate: Array<IntermediateAnimations>;
+  intro: Array<IntroAnimations>;
+  particle_hype: Array<PartyicleHypeAnimations>;
+}
+
+/* Main Model */
+interface SurviAPICALC {
+  animations: Animations;
+  cinematics: Cinematics;
+  clips: Clips;
+  lore: Lore;
+}
+```
+
+#### SVSG Model **_(Structure Void Search Game)_**
+
+```ts
+interface Tracks {
+  track_1: string;
+  track_2: string;
+  track_3: string;
+  track_4: string;
+  track_5: string;
+  solution: string;
+}
+
+interface Solutions {
+  episode_number: string;
+  episode_title: string;
+  tracks: Tracks;
+}
+
+/* Main Model */
+interface SurviAPISVSG {
+  whats_is_svsg: string;
+  rules_of_the_game: Array<string>;
+  how_and_where_send_solution: Array<string>;
+  solutions: Array<Solutions>;
+}
+```
+
+### Without Category Model
+
+```ts
+interface WithoutCategory {
+  apparition_episodes: string;
+  item: IdItemsType;
+  name_tool: string;
+  version: Version;
+}
+```

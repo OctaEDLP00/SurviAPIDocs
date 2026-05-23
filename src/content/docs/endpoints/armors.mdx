@@ -1,0 +1,498 @@
+---
+title: Endpoint /armors
+description: A reference page in my new Starlight docs site.
+---
+
+<section
+  id='armors'
+  class='mb-12'
+>
+  <div
+    class='section-header mb-6 flex cursor-pointer items-center justify-between select-none'
+    onclick='toggleSection(this)'
+  >
+    <div class='flex items-center gap-3'>
+      <div class='bg-primary/10 flex h-10 w-10 items-center justify-center rounded-lg'>
+        <svg
+          class='text-primary h-5 w-5'
+          fill='none'
+          stroke='currentColor'
+          viewBox='0 0 24 24'
+        >
+          <path
+            stroke-linecap='round'
+            stroke-linejoin='round'
+            stroke-width='2'
+            d='M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'
+          ></path>
+        </svg>
+      </div>
+      <div>
+        <h2 class='text-foreground text-2xl font-bold'>Armors</h2>
+        <p class='text-muted text-sm'>Retrieve armor data and materials</p>
+      </div>
+    </div>
+    <svg
+      class='section-chevron text-muted h-5 w-5 transition-transform'
+      fill='none'
+      stroke='currentColor'
+      viewBox='0 0 24 24'
+    >
+      <path
+        stroke-linecap='round'
+        stroke-linejoin='round'
+        stroke-width='2'
+        d='M19 9l-7 7-7-7'
+      ></path>
+    </svg>
+  </div>
+
+  <div class='section-content space-y-4'>
+    <div class='endpoint-card bg-surface border-border overflow-hidden rounded-xl border'>
+      <div class='cursor-pointer p-6'>
+        <div class='flex items-center justify-between'>
+          <div class='flex flex-1 items-center gap-4'>
+            <span
+              class='method-badge bg-primary/10 text-primary border-primary/20 rounded-md border px-3 py-1 text-xs font-semibold'
+            >
+              GET
+            </span>
+            <code class='text-foreground font-mono text-sm'>/armors</code>
+            <span class='text-muted hidden text-sm md:block'>Get all armors</span>
+          </div>
+          <svg
+            class='chevron text-muted h-5 w-5'
+            fill='none'
+            stroke='currentColor'
+            viewBox='0 0 24 24'
+          >
+            <path
+              stroke-linecap='round'
+              stroke-linejoin='round'
+              stroke-width='2'
+              d='M19 9l-7 7-7-7'
+            ></path>
+          </svg>
+        </div>
+      </div>
+      <div class='endpoint-details border-border border-t'>
+        <div class='space-y-6 p-6'>
+          <div class='flex justify-end'>
+            <button
+              onclick='toggleTryItOut(event, this)'
+              class='try-it-out-btn border-border hover:border-primary text-foreground rounded-lg border px-4 py-2 text-sm transition-colors'
+            >
+              Try it out
+            </button>
+          </div>
+          <div>
+            <h4 class='text-foreground mb-3 text-sm font-semibold'>Description</h4>
+            <p class='text-muted text-sm'>
+              Returns a list of all available armors in the game with their basic properties.
+            </p>
+          </div>
+          <div class='execute-section hidden'>
+            <button
+              onclick="executeRequest(event, '/armors', {})"
+              class='bg-primary hover:bg-primary-hover w-full rounded-lg px-4 py-3 font-semibold text-white transition-colors'
+            >
+              Execute
+            </button>
+          </div>
+          <div>
+            <h4 class='text-foreground mb-3 text-sm font-semibold'>Responses</h4>
+            <div class='border-border mb-4 flex gap-2 border-b'>
+              <button
+                onclick='switchResponseTab(event, this)'
+                class='response-tab active text-sm'
+                data-code='200'
+              >
+                200 Success
+              </button>
+              <button
+                onclick='switchResponseTab(event, this)'
+                class='response-tab text-muted text-sm'
+                data-code='404'
+              >
+                404 Not Found
+              </button>
+            </div>
+            <div
+              class='response-container active'
+              data-code='200'
+            >
+              <div class='mb-3'>
+                <label class='text-muted mb-2 block text-xs'>Media type</label>
+                <select
+                  class='media-type-select bg-surface border-success text-success w-full rounded-lg border px-3 py-2 font-mono text-sm'
+                >
+                  <option>application/json</option>
+                </select>
+                <p class='text-muted mt-1 text-xs'>Controls Accept header</p>
+              </div>
+              <div class='mb-3 flex gap-2'>
+                <button class='text-foreground border-primary border-b-2 px-3 py-1 text-sm'>
+                  Example Value
+                </button>
+                <button class='text-muted border-b-2 border-transparent px-3 py-1 text-sm'>
+                  Schema
+                </button>
+              </div>
+              <div class='code-block'></div>
+            </div>
+            <div
+              class='response-container'
+              data-code='404'
+            >
+              <div class='code-block'></div>
+            </div>
+          </div>
+          <div class='response-display hidden'>
+            <h4 class='text-foreground mb-3 text-sm font-semibold'>Response</h4>
+            <div class='code-block'>
+              <pre class='response-content text-success'></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class='endpoint-card bg-surface border-border overflow-hidden rounded-xl border'>
+      <div class='cursor-pointer p-6'>
+        <div class='flex items-center justify-between'>
+          <div class='flex flex-1 items-center gap-4'>
+            <span
+              class='method-badge bg-primary/10 text-primary border-primary/20 rounded-md border px-3 py-1 text-xs font-semibold'
+            >
+              GET
+            </span>
+            <code
+              class='text-foreground font-mono text-sm'
+            >
+              /armors/
+              <span class='text-primary'>&lbrace;armor&rbrace;</span>
+            </code>
+            <span class='text-muted hidden text-sm md:block'>Get specific armor</span>
+          </div>
+          <svg
+            class='chevron text-muted h-5 w-5'
+            fill='none'
+            stroke='currentColor'
+            viewBox='0 0 24 24'
+          >
+            <path
+              stroke-linecap='round'
+              stroke-linejoin='round'
+              stroke-width='2'
+              d='M19 9l-7 7-7-7'
+            ></path>
+          </svg>
+        </div>
+      </div>
+      <div class='endpoint-details border-border border-t'>
+        <div class='space-y-6 p-6'>
+          <div class='flex justify-end'>
+            <button
+              onclick='toggleTryItOut(event, this)'
+              class='try-it-out-btn border-border hover:border-primary text-foreground rounded-lg border px-4 py-2 text-sm transition-colors'
+            >
+              Try it out
+            </button>
+          </div>
+          <div>
+            <h4 class='text-foreground mb-3 text-sm font-semibold'>Parameters</h4>
+            <div class='bg-background/50 border-border overflow-hidden rounded-lg border'>
+              <table class='w-full'>
+                <thead class='bg-surface border-border border-b'>
+                  <tr>
+                    <th class='text-foreground px-4 py-3 text-left text-xs font-semibold'>
+                      Name
+                    </th>
+                    <th class='text-foreground px-4 py-3 text-left text-xs font-semibold'>
+                      Description
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class='px-4 py-4 align-top'>
+                      <div class='flex flex-col gap-2'>
+                        <div class='flex items-center gap-2'>
+                          <code class='text-foreground font-mono text-sm'>armor</code>
+                          <span class='text-xs text-red-500'>* required</span>
+                        </div>
+                        <div class='text-muted text-xs'>
+                          <span class='font-mono'>any</span>
+                          <br />
+                          <span class='italic'>(path)</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class='px-4 py-4'>
+                      <div class='param-input-container'>
+                        <input
+                          type='text'
+                          name='armor'
+                          placeholder='armor'
+                          disabled
+                          class='param-input bg-surface border-border text-foreground placeholder-muted w-full rounded-lg border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50'
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class='execute-section hidden'>
+            <button
+              onclick="executeRequest(event, '/armors/{armor}', {armor: this.closest('.endpoint-details').querySelector('input[name=armor]').value})"
+              class='bg-primary hover:bg-primary-hover w-full rounded-lg px-4 py-3 font-semibold text-white transition-colors'
+            >
+              Execute
+            </button>
+          </div>
+          <div>
+            <h4 class='text-foreground mb-3 text-sm font-semibold'>Responses</h4>
+            <div class='border-border mb-4 flex gap-2 border-b'>
+              <button
+                onclick='switchResponseTab(event, this)'
+                class='response-tab active text-sm'
+                data-code='200'
+              >
+                200 Success
+              </button>
+              <button
+                onclick='switchResponseTab(event, this)'
+                class='response-tab text-muted text-sm'
+                data-code='404'
+              >
+                404 Not Found
+              </button>
+            </div>
+            <div
+              class='response-container active'
+              data-code='200'
+            >
+              <div class='mb-3'>
+                <label class='text-muted mb-2 block text-xs'>Media type</label>
+                <select
+                  class='media-type-select bg-surface border-success text-success w-full rounded-lg border px-3 py-2 font-mono text-sm'
+                >
+                  <option>application/json</option>
+                </select>
+                <p class='text-muted mt-1 text-xs'>Controls Accept header</p>
+              </div>
+              <div class='mb-3 flex gap-2'>
+                <button class='text-foreground border-primary border-b-2 px-3 py-1 text-sm'>
+                  Example Value
+                </button>
+                <button class='text-muted border-b-2 border-transparent px-3 py-1 text-sm'>
+                  Schema
+                </button>
+              </div>
+              <div class='code-block'></div>
+            </div>
+            <div
+              class='response-container'
+              data-code='404'
+            >
+              <div class='code-block'></div>
+            </div>
+          </div>
+          <div class='response-display hidden'>
+            <h4 class='text-foreground mb-3 text-sm font-semibold'>Response</h4>
+            <div class='code-block'>
+              <pre class='response-content text-success'></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class='endpoint-card bg-surface border-border overflow-hidden rounded-xl border'>
+      <div class='cursor-pointer p-6'>
+        <div class='flex items-center justify-between'>
+          <div class='flex flex-1 items-center gap-4'>
+            <span
+              class='method-badge bg-primary/10 text-primary border-primary/20 rounded-md border px-3 py-1 text-xs font-semibold'
+            >
+              GET
+            </span>
+            <code class='text-foreground font-mono text-sm'>
+              /armors /<span class='text-primary'>&lbrace;armor&rbrace;</span>
+              /<span class='text-primary'>&lbrace;material&rbrace;</span>
+            </code>
+            <span class='text-muted hidden text-sm md:block'>Get armor by material</span>
+          </div>
+          <svg
+            class='chevron text-muted h-5 w-5'
+            fill='none'
+            stroke='currentColor'
+            viewBox='0 0 24 24'
+          >
+            <path
+              stroke-linecap='round'
+              stroke-linejoin='round'
+              stroke-width='2'
+              d='M19 9l-7 7-7-7'
+            ></path>
+          </svg>
+        </div>
+      </div>
+      <div class='endpoint-details border-border border-t'>
+        <div class='space-y-6 p-6'>
+          <div class='flex justify-end'>
+            <button
+              class='try-it-out-btn border-border hover:border-primary text-foreground rounded-lg border px-4 py-2 text-sm transition-colors'
+            >
+              Try it out
+            </button>
+          </div>
+          <div>
+            <h4 class='text-foreground mb-3 text-sm font-semibold'>Parameters</h4>
+            <div class='bg-background/50 border-border overflow-hidden rounded-lg border'>
+              <table class='w-full'>
+                <thead class='bg-surface border-border border-b'>
+                  <tr>
+                    <th class='text-foreground px-4 py-3 text-left text-xs font-semibold'>
+                      Name
+                    </th>
+                    <th class='text-foreground px-4 py-3 text-left text-xs font-semibold'>
+                      Description
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class='divide-border divide-y'>
+                  <tr>
+                    <td class='px-4 py-4 align-top'>
+                      <div class='flex flex-col gap-2'>
+                        <div class='flex items-center gap-2'>
+                          <code class='text-foreground font-mono text-sm'>armor</code>
+                          <span class='text-xs text-red-500'>* required</span>
+                        </div>
+                        <div class='text-muted text-xs'>
+                          <span class='font-mono'>any</span>
+                          <br />
+                          <span class='italic'>(path)</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class='px-4 py-4'>
+                      <input
+                        type='text'
+                        name='armor'
+                        placeholder='armor'
+                        disabled
+                        class='param-input bg-surface border-border text-foreground placeholder-muted w-full rounded-lg border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50'
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class='px-4 py-4 align-top'>
+                      <div class='flex flex-col gap-2'>
+                        <div class='flex items-center gap-2'>
+                          <code class='text-foreground font-mono text-sm'>material</code>
+                          <span class='text-xs text-red-500'>* required</span>
+                        </div>
+                        <div class='text-muted text-xs'>
+                          <span class='font-mono'>any</span>
+                          <br />
+                          <span class='italic'>(path)</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class='px-4 py-4'>
+                      <input
+                        type='text'
+                        name='material'
+                        placeholder='material'
+                        disabled
+                        class='param-input bg-surface border-border text-foreground placeholder-muted w-full rounded-lg border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50'
+                      />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class='execute-section hidden'>
+            <button
+              onclick="executeRequest(event, '/armors/{armor}/{material}', {armor: this.closest('.endpoint-details').querySelector('input[name=armor]').value, material: this.closest('.endpoint-details').querySelector('input[name=material]').value})"
+              class='bg-primary hover:bg-primary-hover w-full rounded-lg px-4 py-3 font-semibold text-white transition-colors'
+            >
+              Execute
+            </button>
+          </div>
+          <div>
+            <h4 class='text-foreground mb-3 text-sm font-semibold'>Responses</h4>
+            <div class='border-border mb-4 flex gap-2 border-b'>
+              <button
+                onclick='switchResponseTab(event, this)'
+                class='response-tab active text-sm'
+                data-code='200'
+              >
+                200 Success
+              </button>
+              <button
+                onclick='switchResponseTab(event, this)'
+                class='response-tab text-muted text-sm'
+                data-code='400'
+              >
+                400 Bad Request
+              </button>
+              <button
+                onclick='switchResponseTab(event, this)'
+                class='response-tab text-muted text-sm'
+                data-code='404'
+              >
+                404 Not Found
+              </button>
+            </div>
+            <div
+              class='response-container active'
+              data-code='200'
+            >
+              <div class='mb-3'>
+                <label class='text-muted mb-2 block text-xs'>Media type</label>
+                <select
+                  class='media-type-select bg-surface border-success text-success w-full rounded-lg border px-3 py-2 font-mono text-sm'
+                >
+                  <option>application/json</option>
+                </select>
+                <p class='text-muted mt-1 text-xs'>Controls Accept header</p>
+              </div>
+              <div class='mb-3 flex gap-2'>
+                <button class='text-foreground border-primary border-b-2 px-3 py-1 text-sm'>
+                  Example Value
+                </button>
+                <button class='text-muted border-b-2 border-transparent px-3 py-1 text-sm'>
+                  Schema
+                </button>
+              </div>
+              <div class='code-block'></div>
+            </div>
+            <div
+              class='response-container'
+              data-code='400'
+            >
+              <div class='code-block'>
+                <div></div>
+                <div
+                  class='response-container'
+                  data-code='404'
+                >
+                  <div class='code-block'></div>
+                </div>
+              </div>
+              <div class='response-display hidden'>
+                <h4 class='text-foreground mb-3 text-sm font-semibold'>Response</h4>
+                <div class='code-block'>
+                  <pre class='response-content text-success'></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

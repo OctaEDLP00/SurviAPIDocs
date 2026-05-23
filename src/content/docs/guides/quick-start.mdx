@@ -1,0 +1,56 @@
+---
+title: Quick Start
+description: A reference page in my new Starlight docs site.
+---
+
+Get up and running with the Surviblia API in minutes.
+
+#### 1. Make Your First Request
+
+Use any HTTP client to fetch data from the API:
+
+```js
+// Using fetch API
+fetch("http://api.surviblia.com/armors")
+  .then((response) => response.json())
+  .then((data) => console.log(data))
+  .catch((error) => console.error("Error:", error));
+```
+
+#### 2. Filter by Specific Item
+
+Get detailed information about a specific armor piece:
+
+```js
+// Get diamond chestplate details
+const armor = await fetch("http://api.surviblia.com/armors/chestplate/diamond")
+  .then((response) => response.json())
+  .then((data) => console.log(data))
+  .catch((error) => console.error("Error:", error));
+```
+
+#### 3. Handle Responses
+
+Always check for errors and handle them appropriately:
+
+```js
+/**
+ * @param {string} type
+ * @param {string} material
+ * @returns {Promise<void> | null}
+ */
+async function getArmor(type, material) {
+  try {
+    const response = await fetch(
+      `http://api.surviblia.com/armors/${type}/${material}`,
+    );
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error("Failed to fetch armor:", error);
+    return null;
+  }
+}
+```

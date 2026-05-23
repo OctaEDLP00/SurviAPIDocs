@@ -1,0 +1,16 @@
+---
+title: Rate Limits
+description: A reference page in my new Starlight docs site.
+---
+
+import RecommendedList from "~/components/RecommendedList.astro";
+
+The API currently has no rate limits, but we recommend implementing client-side throttling for optimal performance.
+
+### Recommended Limits
+
+<ul class="flex flex-col justify-center text-muted text-sm">
+  <RecommendedList text="Maximum 100 requests per minute per client" />
+  <RecommendedList text="Implement exponential backoff for failed requests" />
+  <RecommendedList text="Cache responses when possible" />
+</ul>

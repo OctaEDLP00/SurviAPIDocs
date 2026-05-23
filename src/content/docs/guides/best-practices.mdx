@@ -1,0 +1,86 @@
+---
+title: Best Practices
+description: ""
+---
+
+import BestPracticesCard from "~/components/BestPracticesCard.astro";
+
+Tips for optimal API usage and performance.
+
+<div class="grid gap-4">
+  <BestPracticesCard
+    title="Cache Responses"
+    text="Store frequently accessed data locally to reduce API calls and improve
+    performance."
+  >
+    <svg
+      class="text-primary h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M13 10V3L4 14h7v7l9-11h-7z"
+      ></path>
+    </svg>
+  </BestPracticesCard>
+  <BestPracticesCard
+    title="Use Specific Endpoints"
+    text="Request only the data you need by using specific endpoints instead of
+    fetching all items."
+  >
+    <svg
+      class="text-success h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+      ></path>
+    </svg>
+  </BestPracticesCard>
+  <BestPracticesCard
+    title="Handle Errors Gracefully"
+    text="Always implement proper error handling to provide better user
+    experience."
+  >
+    <svg
+      class="h-5 w-5 text-yellow-500"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+      ></path>
+    </svg>
+  </BestPracticesCard>
+  <BestPracticesCard
+    title="Validate Input"
+    text="Validate all parameters before making API requests to avoid unnecessary errors."
+  >
+    <svg
+      class="h-5 w-5 text-purple-500"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"
+      ></path>
+    </svg>
+  </BestPracticesCard>
+</div>

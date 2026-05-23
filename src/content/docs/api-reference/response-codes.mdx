@@ -1,0 +1,46 @@
+---
+title: Response Codes
+description: A reference page in my new Starlight docs site.
+---
+
+import Tr from "~/components/Tr.astro";
+
+HTTP status codes used by the API.
+
+<table class="w-full">
+  <thead>
+    <tr class="bg-surface border-border border-b">
+      <th class="text-foreground px-6 py-4 text-left text-sm font-semibold">
+        Code
+      </th>
+      <th class="text-foreground px-6 py-4 text-left text-sm font-semibold">
+        Status
+      </th>
+      <th class="text-foreground px-6 py-4 text-left text-sm font-semibold">
+        Description
+      </th>
+    </tr>
+  </thead>
+  <tbody class="divide-border divide-y">
+    <Tr
+      code={200}
+      status="OK"
+      description="Request successful, data returned"
+    />
+    <Tr
+      code={400}
+      status="Bad Request"
+      description="Invalid parameters or malformed request"
+    />
+    <Tr
+      code={404}
+      status="NotFound"
+      description="Requested resource does not exist"
+    />
+    <Tr
+      code={500}
+      status="Server Error"
+      description="Internal server error occurred"
+    />
+  </tbody>
+</table>

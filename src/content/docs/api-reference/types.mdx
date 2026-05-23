@@ -1,0 +1,273 @@
+---
+title: Types
+description: A reference page in my new Starlight docs site.
+---
+
+## Type Props
+
+### Armor
+
+```ts
+type Armor =
+  | "diamond_boots"
+  | "diamond_leggigns"
+  | "diamond_chestplate"
+  | "diamond_helmet"
+  | "iron_boots"
+  | "iron_leggings"
+  | "iron_chestplate"
+  | "iron_helmet"
+  | "gold_boots"
+  | "gold_leggings"
+  | "gold_chestplate"
+  | "gold_helmet"
+  | "chainmail_boots"
+  | "chainmail_leggings"
+  | "chainmail_chestplate"
+  | "chainmail_helmet";
+```
+
+### Tool
+
+```ts
+type Tool =
+  | "diamond_pickaxe"
+  | "diamond_axe"
+  | "diamond_shovel"
+  | "diamond_sword"
+  | "diamond_hoe"
+  | "iron_pickaxe"
+  | "iron_axe"
+  | "iron_hoe"
+  | "iron_sword"
+  | "iron_shovel"
+  | "gold_pickaxe"
+  | "gold_axe"
+  | "gold_hoe"
+  | "gold_sword"
+  | "gold_shovel"
+  | "wodden_pickaxe"
+  | "fishing_rod";
+```
+
+### EnchantName
+
+```ts
+type EnchantName =
+  | "protection"
+  | "unbreaking"
+  | "mending"
+  | "looting"
+  | "respiration"
+  | "feather_falling"
+  | "depth_strider"
+  | "efficiency"
+  | "fortune"
+  | "silk_touch"
+  | "power"
+  | "infinity"
+  | "punch"
+  | "flame"
+  | "fire_aspect"
+  | "aqua_affinity"
+  | "bane_of_arthropds"
+  | "blast_protection"
+  | "fire_protection"
+  | "frost_walker"
+  | "knockback"
+  | "luck_of_the_sea"
+  | "lure"
+  | "projectile_protection"
+  | "sharpness"
+  | "smite"
+  | "thorns"
+  | "sweeping"
+  | "sweeping_edge";
+
+type IdEnchantName = `minecraft:${EnchantName}`;
+```
+
+### LevelWithNumber
+
+```ts
+type LevelWithNumberRoman = "I" | "II" | "III" | "IV" | "V";
+type LevelWithNumber = "1" | "2" | "3" | "4" | "5";
+```
+
+### Enchantment
+
+```ts
+interface Enchantment {
+  id: IdEnchantName;
+  lvl: LevelWithNumberRoman | LevelWithNumber;
+}
+```
+
+### Other Items
+
+```ts
+type OtherItems =
+  | "bow"
+  | "shield"
+  | "shulker_box"
+  | "elytra"
+  | "shears"
+  | "book"
+  | "book_and_quill"
+  | "ender_pearl";
+```
+
+```ts
+type Map = "map" | "empty_map";
+type Comment = string | undefined | null;
+type ItemsType = Armor | Tool | Map | OtherItems;
+type IdItemsType = `minecraft:${ItemsType}`;
+```
+
+## Types Projects
+
+### AllVersions
+
+```ts
+type AllVersions =
+  | "1.X"
+  | "1.4"
+  | "1.4.2"
+  | "1.4.4"
+  | "1.4.5"
+  | "1.4.6"
+  | "1.4.7"
+  | "1.5"
+  | "1.5.1"
+  | "1.5.2"
+  | "1.6"
+  | "1.6.1"
+  | "1.6.2"
+  | "1.6.4"
+  | "1.7"
+  | "1.7.2"
+  | "1.7.4"
+  | "1.7.5"
+  | "1.7.6"
+  | "1,.7.7"
+  | "1.7.8"
+  | "1.7.9"
+  | "1.7.10"
+  | "1.8"
+  | "1.8.1"
+  | "1.8.2"
+  | "1.8.3"
+  | "1.8.4"
+  | "1.8.5"
+  | "1.8.6"
+  | "1.8.7"
+  | "1.8.8"
+  | "1.8.9"
+  | "1.9"
+  | "1.9.1"
+  | "1.9.2"
+  | "1.9.3"
+  | "1.9.4"
+  | "1.10"
+  | "1.10.1"
+  | "1.10.2"
+  | "1.11"
+  | "1.11.1"
+  | "1.11.2"
+  | "1.12"
+  | "1.12.1"
+  | "1.12.2"
+  | "1.13"
+  | "1.13.1"
+  | "1.13.2"
+  | "1.14"
+  | "1.14.1"
+  | "1.14.2"
+  | "1.14.3"
+  | "1.14.4"
+  | "1.15"
+  | "1.15.1"
+  | "1.15.2"
+  | "1.16"
+  | "1.16.1"
+  | "1.16.2"
+  | "1.16.3"
+  | "1.16.4"
+  | "1.16.5"
+  | "1.17"
+  | "1.17.1"
+  | "1.18"
+  | "1.18.1"
+  | "1.18.2"
+  | "1.19"
+  | "1.19.1"
+  | "1.19.2"
+  | "1.19.3"
+  | "1.19.4"
+  | "1.20"
+  | "1.20.1"
+  | "1.20.2"
+  | "1.20.3"
+  | "1.20.4"
+  | "1.20.5"
+  | "1.20.6"
+  | "1.21"
+  | "1.21.1"
+  | "1.21.2"
+  | "1.21.3"
+  | "1.21.4"
+  | "1.21.5"
+  | "1.21.6"
+  | "1.21.7"
+  | "1.21.8"
+  | "1.21.9"
+  | "1.21.10"
+  | "1.21.11";
+```
+
+### Biome
+
+```ts
+type Biome =
+  | "taiga"
+  | "extreme hills"
+  | "swamp"
+  | "plains"
+  | "jungle"
+  | "nether";
+```
+
+```ts
+type IdBiome = `minecraft:${Biome}`;
+```
+
+## Types Items
+
+### ItemsWithoutEnchantments
+
+```ts
+type ItemsWithoutEnchantments = Omit<Props, "enchantments">;
+```
+
+## Types Entities
+
+### MobType
+
+```ts
+type MobType =
+  | "zombified_piglin"
+  | "zombie_pigman"
+  | "zombie"
+  | "zombie_villager"
+  | "skeleton"
+  | "wither_skeleton"
+  | "magma_cube"
+  | "horse"
+  | "wolf";
+```
+
+### IdMob
+
+```ts
+type IdMob = `minecraft:${MobType}`;
+```

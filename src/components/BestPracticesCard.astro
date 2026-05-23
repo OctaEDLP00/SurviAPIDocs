@@ -1,0 +1,24 @@
+---
+interface Props {
+  title: string;
+  text: string;
+}
+---
+
+<div class="bg-surface border-border rounded-xl border p-6">
+  <div class="flex items-start gap-4">
+    <div
+      class="bg-primary/10 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
+    >
+      <slot />
+    </div>
+    <div>
+      <h4 class="text-foreground mb-2 text-lg font-semibold">
+        {Astro.props.title}
+      </h4>
+      <p class="text-muted text-sm">
+        {Astro.props.text}
+      </p>
+    </div>
+  </div>
+</div>

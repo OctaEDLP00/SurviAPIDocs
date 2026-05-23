@@ -1,0 +1,32 @@
+---
+title: Introduccion
+description: Introduccion a la API de Surviblia Wiki
+---
+
+import { CardGrid } from "@astrojs/starlight/components";
+import Card from "~/components/Card.astro";
+
+## Documentacion de la API de Surviblia
+
+Bienvenido a la API de Surviblia. Accede a datos completos sobre armaduras, herramientas, armas y materiales desde la Wiki de Survival de ElRichMC. Construido para desarrolladores que necesitan datos del mundo survival del RichMC.
+
+<CardGrid>
+  <Card class="text-primary" title="+10" description="API Endpoints" />
+  <Card class="text-success" title="99.9%" description="Uptime" />
+  <Card class="text-foreground" title="<100ms" description="Avg Response" />
+</CardGrid>
+
+<div class="bg-surface border-border rounded-xl border p-6">
+  <div class="mb-3 flex items-center justify-between">
+    <h3 class="text-foreground text-sm font-semibold">Base URL</h3>
+    <button class="text-primary hover:text-primary-hover text-xs transition-colors">
+      Copy
+    </button>
+  </div>
+  <code class="text-success font-mono text-sm">
+    {import.meta.env.DEV ? "http://localhost:3000" : "https://surviapi.com"}
+  </code>
+  <p class="text-muted mt-3 text-xs">
+    Todas las llamadas a la API seran hechas desde esta URL
+  </p>
+</div>

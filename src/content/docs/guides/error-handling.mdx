@@ -1,0 +1,74 @@
+---
+title: Error Handling
+description: A reference page in my new Starlight docs site.
+---
+
+Understanding and handling API errors effectively.
+
+<div class='space-y-4'>
+  <div class='bg-surface border-border rounded-xl border p-6'>
+    <div class='flex items-start gap-4'>
+      <div
+        class='flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-red-500/10'
+      >
+        <span class='text-lg font-bold text-red-500'>404</span>
+      </div>
+      <div class='flex-1'>
+        <h4 class='text-foreground mb-2 text-lg font-semibold'>Not Found</h4>
+        <p class='text-muted mb-3 text-sm'>The requested resource does not exist.</p>
+        <div class='code-block'>
+          ```json
+          {
+            "error": "Armor not found",
+            "code": 404
+          }
+          ```
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class='bg-surface border-border rounded-xl border p-6'>
+    <div class='flex items-start gap-4'>
+      <div
+        class='flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-yellow-500/10'
+      >
+        <span class='text-lg font-bold text-yellow-500'>400</span>
+      </div>
+      <div class='flex-1'>
+        <h4 class='text-foreground mb-2 text-lg font-semibold'>Bad Request</h4>
+        <p class='text-muted mb-3 text-sm'>Invalid parameters or malformed request.</p>
+        <div class='code-block'>
+          ```json
+          {
+            "error": "Invalid material type",
+            "code": 400
+          }
+          ```
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class='bg-surface border-border rounded-xl border p-6'>
+    <div class='flex items-start gap-4'>
+      <div
+        class='flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-red-600/10'
+      >
+        <span class='text-lg font-bold text-red-600'>500</span>
+      </div>
+      <div class='flex-1'>
+        <h4 class='text-foreground mb-2 text-lg font-semibold'>Server Error</h4>
+        <p class='text-muted mb-3 text-sm'>Internal server error occurred.</p>
+        <div class='code-block'>
+          ```json
+          {
+            "error": "Internal server error",
+            "code": 500
+          }
+          ```
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

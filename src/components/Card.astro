@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  class?: string;
+}
+---
+
+<div
+  class="bg-surface border-border hover:border-border-hover rounded-xl border p-6 transition-colors"
+>
+  <div class:list={["mb-2 text-3xl font-bold", Astro.props.class]}>
+    {Astro.props.title}
+  </div>
+  <div class="text-muted text-sm">{Astro.props.description}</div>
+</div>
